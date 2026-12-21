@@ -30,7 +30,7 @@ The automated keyboard/pointer and DOM-button harness exercises all 10 worlds, 4
 
 ## ROBOTCYB HUB
 
-[Open HUB](https://c1cad4.github.io/signal-001/hub.html). The catalog keeps SIGNAL 001, profile progress, Universe and the ecosystem services. Terminal and Eye of Probability remain separate apps, not listed in the Hub. The Solana token cards request the exact two project mints through DEX Screener and GeckoTerminal public APIs, update while the page is open and label cached/unavailable prices. No wallet access or trade execution.
+[Open HUB](https://c1cad4.github.io/signal-001/hub.html). The catalog keeps SIGNAL 001, profile progress, Universe and the ecosystem services. Terminal and Eye of Probability remain separate apps, not listed in the Hub. The Solana token cards request the exact two project mints through DEX Screener, GeckoTerminal and DefiLlama public APIs (the last is an exact-mint reference quote with provider timestamp and confidence checks), update while the page is open and label cached/unavailable prices. No wallet access or trade execution.
 
 ```sh
 node tests/hub-quotes.cjs

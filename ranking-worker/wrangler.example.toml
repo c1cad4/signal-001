@@ -1,0 +1,11 @@
+# Copy to wrangler.toml only after provisioning a dedicated database.
+name = "robotcyb-ranking"
+main = "worker.mjs"
+compatibility_date = "2026-12-21"
+[vars]
+BOT_ID = "7854176339"
+[[d1_databases]]
+binding = "RANK_DB"
+database_name = "robotcyb-ranking"
+database_id = "REPLACE_WITH_DEDICATED_D1_ID"
+# Set RANK_SECRET with a random 32+ character secret (never commit it).

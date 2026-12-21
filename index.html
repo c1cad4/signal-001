@@ -351,5 +351,14 @@ function threatFactor17(){return (difficulty==='easy'?.68:difficulty==='expert'?
 function threatLimit17(){return difficulty==='expert'?2:level<5?1:2}
 function marker17(){if(promo||modal||warp||dead)return;let tar=targetPoint(),xx=tar.x-cam,yy=tar.y??terrain(tar.x,0)-160;g.save();let x=Math.max(22,Math.min(W-22,xx)),y=Math.max(72,Math.min(H-80,yy));if(xx<15||xx>W-15){g.fillStyle='#87ffbf';g.beginPath();g.moveTo(x,y);g.lineTo(x+(xx<0?14:-14),y-9);g.lineTo(x+(xx<0?14:-14),y+9);g.closePath();g.fill();g.font='13px monospace';g.textAlign=xx<0?'left':'right';g.fillText(Math.round(Math.abs(tar.x-pos))+unit(),x,y-15)}else if(tar.y!==undefined&&revealed>0){g.strokeStyle='#c7ffdb';g.beginPath();g.arc(x,y,20+Math.sin(t*5)*3,0,Math.PI*2);g.stroke()}g.restore()}
 
+// v1.8: resume a real saved journey without replaying the cinematic, and return to the same-origin HUB.
+const resume18=!!saved16&&(saved16.completed||saved16.level>0||saved16.history?.length||saved16.found?.length||saved16.collected?.length||saved16.visited?.includes('intro0'));
+const launch17=launch;launch=function(){if(promo===3&&resume18){musicStart();sfx(240,680,.3,'triangle');start();return}launch17()};
+$('launch').onclick=launch;
+const localize17=localized;localized=function(){localize17();if(promo===3&&resume18)$('launch').textContent=L('ПРОДОЛЖИТЬ · ','CONTINUE · ','继续 · ')+String(level+1).padStart(3,'0')};
+localized();
+const settings17=settings;settings=function(){settings17();let b=document.createElement('button');b.textContent=L('Сохранить и открыть HUB','Save and open HUB','保存并打开 HUB');b.onclick=()=>{save();location.href='./hub.html'};addToDialog(b)};
+$('pause15').onclick=settings;
+
 requestAnimationFrame(frame);addEventListener('pagehide',save);
 </script></html>

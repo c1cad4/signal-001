@@ -27,3 +27,11 @@ node tests/playthrough.cjs zh 360 550
 ```
 
 The automated keyboard/pointer and DOM-button harness exercises all 10 worlds, 40 main investigations, 80 fragments, 80 optional signals and the finale. Rendering is mocked and the game clock accelerated; this is not a substitute for a manual visual or device acceptance test.
+
+## ROBOTCYB HUB
+
+[Open HUB](https://c1cad4.github.io/signal-001/hub.html). The catalog keeps SIGNAL 001, profile progress, Universe and the ecosystem services. Terminal and Eye of Probability remain separate apps, not listed in the Hub. The Solana token cards request the exact two project mints through DEX Screener's public API, update while the page is open and label cached/unavailable prices. No wallet access or trade execution.
+
+```sh
+node tests/hub-quotes.cjs
+```
